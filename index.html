@@ -1,0 +1,1675 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Alex — Website and Bot Developer</title>
+    <meta
+      name="claude:search"
+      content="A Roblox Studio portfolio for Flaw, a 3D artist who makes models in Blender and maps in Roblox Studio, in English. It has skills, services, a gallery of 3D models and a map that open large, a Discord server block, contact copy buttons, a theme switch and a Christmas theme with falling snow. Black and white design with animated background lines that react to the cursor."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #fff;
+        --ink: #000;
+        --mute: #444;
+        --line: #bbb;
+        --panel: rgba(255, 255, 255, 0.86);
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #000;
+          --ink: #fff;
+          --mute: #bbb;
+          --line: #444;
+          --panel: rgba(0, 0, 0, 0.84);
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #000;
+        --ink: #fff;
+        --mute: #bbb;
+        --line: #444;
+        --panel: rgba(0, 0, 0, 0.84);
+        color-scheme: dark;
+      }
+      :root[data-theme="coffee"] {
+        --bg: #241914;
+        --ink: #f3e5d0;
+        --mute: #c8a98a;
+        --line: #72523a;
+        --panel: rgba(54, 38, 28, 0.88);
+        color-scheme: dark;
+      }
+      :root[data-theme="coffee"] .solid,
+      :root[data-theme="coffee"] .ticker {
+        background: #d7ad76;
+        color: #241914;
+      }
+      :root[data-theme="hacker"] {
+        --bg: #020806;
+        --ink: #b6ffbf;
+        --mute: #69c77a;
+        --line: #1e7038;
+        --panel: rgba(2, 20, 8, 0.68);
+        color-scheme: dark;
+      }
+      :root[data-theme="hacker"] #bg {
+        opacity: 0.9;
+      }
+      :root[data-theme="hacker"] .solid,
+      :root[data-theme="hacker"] .ticker {
+        background: #1ed760;
+        color: #031407;
+      }
+      :root[data-theme="xmas"] {
+        --bg: #0a2618;
+        --ink: #fff6e9;
+        --mute: #cfe3d5;
+        --line: #4a7a5e;
+        --panel: rgba(17, 62, 42, 0.84);
+        color-scheme: dark;
+      }
+      :root[data-theme="xmas"] #bg {
+        opacity: 0.75;
+      }
+      :root[data-theme="xmas"] .solid,
+      :root[data-theme="xmas"] .ticker {
+        background: #c8102e;
+        color: #fff;
+      }
+      :root[data-theme="xmas"] body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 11;
+        pointer-events: none;
+        opacity: 0.75;
+        background:
+          radial-gradient(3px 3px at 30px 40px, #fff 60%, transparent),
+          radial-gradient(2px 2px at 140px 90px, #fff 60%, transparent),
+          radial-gradient(4px 4px at 210px 190px, #fff 50%, transparent),
+          radial-gradient(2px 2px at 80px 230px, #fff 60%, transparent);
+        background-size: 260px 260px;
+        animation: snow 9s linear infinite;
+      }
+      @keyframes snow {
+        to {
+          background-position: 260px 520px;
+        }
+      }
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation: none;
+        mix-blend-mode: normal;
+      }
+      .tools {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+      }
+      .tools svg {
+        display: block;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 7rem);
+      }
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          400 1rem/1.6 Onest,
+          system-ui,
+          sans-serif;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0 0 auto;
+        height: env(safe-area-inset-top, 0px);
+        background: var(--bg);
+        z-index: 10;
+      }
+      #bg {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        color: var(--ink);
+        opacity: 0.55;
+      }
+      .w {
+        max-width: 66rem;
+        margin: auto;
+        padding: 0 1rem;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      :focus-visible {
+        outline: 3px solid var(--ink);
+        outline-offset: 3px;
+      }
+      header {
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        z-index: 9;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem 1.25rem;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.7rem 1rem;
+        background: var(--panel);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.9rem;
+      }
+      .btn,
+      .chip {
+        display: inline-block;
+        border: 2px solid var(--ink);
+        border-radius: 99px;
+        padding: 0.65rem 1.25rem;
+        background: transparent;
+        color: inherit;
+        font:
+          500 0.95rem Onest,
+          system-ui,
+          sans-serif;
+        cursor: pointer;
+        transition: transform 0.2s;
+      }
+      .chip {
+        padding: 0.3rem 0.8rem;
+        border-width: 1px;
+      }
+      .theme-picker {
+        position: relative;
+      }
+      .theme-picker > summary {
+        list-style: none;
+      }
+      .theme-picker > summary::-webkit-details-marker {
+        display: none;
+      }
+      .theme-options {
+        position: absolute;
+        top: calc(100% + 0.5rem);
+        right: 0;
+        z-index: 12;
+        display: grid;
+        min-width: 10rem;
+        gap: 0.3rem;
+        padding: 0.45rem;
+        border: 1px solid var(--line);
+        border-radius: 0.85rem;
+        background: var(--panel);
+        box-shadow: 0 0.6rem 1.5rem rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(8px);
+      }
+      .theme-option {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        width: 100%;
+        padding: 0.5rem 0.65rem;
+        border: 1px solid transparent;
+        border-radius: 0.5rem;
+        background: transparent;
+        color: inherit;
+        font:
+          500 0.9rem Onest,
+          system-ui,
+          sans-serif;
+        text-align: left;
+        cursor: pointer;
+      }
+      .theme-option:hover,
+      .theme-option[aria-pressed="true"] {
+        border-color: var(--line);
+      }
+      .solid {
+        background: var(--ink);
+        color: var(--bg);
+      }
+      .btn:hover,
+      .chip:hover {
+        transform: translateY(-3px);
+      }
+      section {
+        margin-top: 4.5rem;
+        counter-increment: s;
+      }
+      .hero {
+        counter-increment: none;
+        margin-top: 1rem;
+        padding: clamp(1.5rem, 6vw, 4rem);
+        background: var(--panel);
+        border-radius: 1.5rem;
+      }
+      h1 {
+        font-size: clamp(2.1rem, 6.5vw, 4.5rem);
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        font-weight: 800;
+        margin: 0.75rem 0 1rem;
+      }
+      h1 span {
+        display: block;
+        margin-top: 0.5rem;
+        font-size: clamp(1.25rem, 3vw, 2rem);
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+      }
+      h2 {
+        display: table;
+        margin-bottom: 1rem;
+        padding: 0.3rem 1rem;
+        background: var(--panel);
+        border-radius: 0.75rem;
+        font-size: clamp(1.6rem, 4vw, 2.5rem);
+        font-weight: 800;
+      }
+      h2::before {
+        content: "0" counter(s) " / ";
+        color: var(--mute);
+        font-size: 0.55em;
+        font-weight: 500;
+      }
+      h3 {
+        font-size: 1.15rem;
+        line-height: 1.3;
+        margin-bottom: 0.4rem;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1.25rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+        gap: 1rem;
+      }
+      .card {
+        padding: 1.25rem;
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+        background:
+          radial-gradient(
+            14rem at var(--mx, -20rem) var(--my, -20rem),
+            color-mix(in srgb, var(--ink) 18%, transparent),
+            transparent
+          ),
+          var(--panel);
+      }
+      .card p {
+        color: var(--mute);
+      }
+      .ticker {
+        overflow: hidden;
+        white-space: nowrap;
+        margin-top: 1.5rem;
+        padding: 0.7rem 0;
+        background: var(--ink);
+        color: var(--bg);
+        font-weight: 800;
+        border-radius: 0.75rem;
+      }
+      .ticker div {
+        display: inline-block;
+        animation: run 30s linear infinite;
+      }
+      .shots {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+        gap: 1rem;
+        align-items: center;
+      }
+      .work-category {
+        margin-top: 1.5rem;
+      }
+      .work-category > h3 {
+        margin-bottom: 0.75rem;
+      }
+      .work-empty {
+        display: block;
+        padding: 1rem 1.25rem;
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+        background: var(--panel);
+        color: var(--mute);
+      }
+      .shot:first-child {
+        grid-column: 1/-1;
+      }
+      .shot:first-child:hover {
+        transform: scale(1.03);
+      }
+      .shot {
+        display: grid;
+        place-items: center;
+        padding: 0;
+        aspect-ratio: 16/9;
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+        background: var(--bg);
+        color: inherit;
+        overflow: hidden;
+        cursor: zoom-in;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+      }
+      .shot:hover,
+      .shot:focus-visible {
+        position: relative;
+        z-index: 2;
+        transform: scale(1.08);
+        box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.4);
+      }
+      .ph {
+        display: grid;
+        place-items: center;
+        width: 100%;
+        aspect-ratio: 4/3;
+        font:
+          500 1.1rem Onest,
+          system-ui,
+          sans-serif;
+        background: repeating-linear-gradient(
+          45deg,
+          transparent 0 12px,
+          var(--line) 12px 13px
+        );
+      }
+      .shot img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .work-gif {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16/9;
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+        background: var(--bg);
+        object-fit: contain;
+      }
+      dialog {
+        margin: auto;
+        width: min(80rem, 96vw);
+        padding: 1rem;
+        border: 2px solid var(--ink);
+        border-radius: 1rem;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      dialog::backdrop {
+        background: rgba(0, 0, 0, 0.82);
+      }
+      dialog img {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        max-height: 76vh;
+        margin: auto;
+        object-fit: contain;
+      }
+      .ds {
+        display: flex;
+        gap: 0.8rem;
+        align-items: center;
+        margin-bottom: 0.9rem;
+      }
+      .ava {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 3.25rem;
+        height: 3.25rem;
+        border-radius: 1rem;
+        background: var(--ink);
+        color: var(--bg);
+        font-weight: 800;
+      }
+      .ava img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        object-fit: cover;
+      }
+      .project-role {
+        margin-top: 0.75rem;
+      }
+      .project-role h4 {
+        margin-bottom: 0.4rem;
+        color: var(--mute);
+        font-size: 0.9rem;
+      }
+      .project-role-space {
+        min-height: 2.75rem;
+        color: var(--mute);
+      }
+      .project-widget {
+        padding: 0.75rem;
+      }
+      .project-widget .ds {
+        gap: 0.5rem;
+        margin-bottom: 0.4rem;
+      }
+      .project-widget .ava {
+        width: 2.5rem;
+        height: 2.5rem;
+      }
+      .project-widget .project-role {
+        margin-top: 0.5rem;
+      }
+      .project-widget .project-role-space {
+        min-height: 1.75rem;
+      }
+      .project-widget .row {
+        margin-top: 0.5rem;
+      }
+      footer {
+        margin: 2rem 0 1rem;
+        text-align: center;
+        color: var(--mute);
+      }
+      @keyframes run {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      @keyframes up {
+        from {
+          opacity: 0;
+          transform: translateY(1.75rem);
+        }
+      }
+      .hero > * {
+        animation: up 0.7s both;
+      }
+      .hero > :nth-child(2) {
+        animation-delay: 0.15s;
+      }
+      .hero > :nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .hero > :nth-child(4) {
+        animation-delay: 0.45s;
+      }
+      .in h2,
+      .in .card {
+        animation: up 0.7s both;
+      }
+      .in .shot {
+        animation: up 0.7s backwards;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        body::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="bg" aria-hidden="true" width="1024" height="768"></canvas>
+    <div class="w">
+      <header>
+        <a href="#top"><b>flaw.dev</b></a>
+        <nav>
+          <a href="#skills">Skills</a><a href="#work">Work</a
+          ><a href="#services">Services</a><a href="#contact">Contact</a>
+        </nav>
+        <div class="tools">
+          <details class="theme-picker">
+            <summary
+              class="chip"
+              id="theme"
+              aria-label="Choose a theme"
+              title="Choose a theme"
+            >
+              Theme
+            </summary>
+            <div class="theme-options">
+              <button
+                class="theme-option"
+                type="button"
+                data-theme-choice="light"
+                aria-pressed="false"
+              >
+                <span>Light</span>
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="4"
+                    fill="none"
+                    stroke="#f4b400"
+                    stroke-width="1.8"
+                  />
+                  <path
+                    d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+                    fill="none"
+                    stroke="#f4b400"
+                    stroke-linecap="round"
+                    stroke-width="1.8"
+                  />
+                </svg>
+              </button>
+              <button
+                class="theme-option"
+                type="button"
+                data-theme-choice="dark"
+                aria-pressed="false"
+              >
+                <span>Dark</span>
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"
+                    fill="#b9c9ff"
+                  />
+                </svg>
+              </button>
+              <button
+                class="theme-option"
+                type="button"
+                data-theme-choice="xmas"
+                aria-pressed="false"
+              >
+                <span>Christmas</span>
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 17C5 7 10 2 16 4c3 1 5 4 5 9l-4-3 1 7z"
+                    fill="#d7263d"
+                  />
+                  <rect
+                    x="2"
+                    y="16"
+                    width="18"
+                    height="5"
+                    rx="2.5"
+                    fill="#fff"
+                    stroke="#888"
+                  />
+                  <circle cx="21" cy="13" r="2.6" fill="#fff" stroke="#888" />
+                </svg>
+              </button>
+              <button
+                class="theme-option"
+                type="button"
+                data-theme-choice="coffee"
+                aria-pressed="false"
+              >
+                <span>Coffee</span>
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M5 9h11v7.5a3.5 3.5 0 0 1-3.5 3.5h-4A3.5 3.5 0 0 1 5 16.5zM16 11h2.2a2.5 2.5 0 0 1 0 5H16M8 3c-1 1.2 1 1.8 0 3m4-3c-1 1.2 1 1.8 0 3"
+                    fill="none"
+                    stroke="#c78c53"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                  />
+                  <path d="M6 12h9v3H6z" fill="#8f552e" />
+                </svg>
+              </button>
+              <button
+                class="theme-option"
+                type="button"
+                data-theme-choice="hacker"
+                aria-pressed="false"
+              >
+                <span>Hacker</span>
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <rect
+                    x="3"
+                    y="4"
+                    width="18"
+                    height="16"
+                    rx="2"
+                    fill="none"
+                    stroke="#39ff14"
+                    stroke-width="1.7"
+                  />
+                  <path
+                    d="m7 9 3 3-3 3m6 0h4"
+                    fill="none"
+                    stroke="#39ff14"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.7"
+                  />
+                </svg>
+              </button>
+            </div>
+          </details>
+        </div>
+      </header>
+      <main id="top">
+        <section class="hero">
+          <h1>Flaw <span>I'm a Fullstack developer</span></h1>
+          <p style="font-size: 1.35rem">
+            6 years of experience<br />Contributed to 198 million visits
+          </p>
+          <div class="row">
+            <a class="btn solid" href="#contact">Get in touch</a>
+          </div>
+        </section>
+        <div class="ticker" aria-hidden="true">
+          <div id="tick">
+            Roblox Studio ✦ 3D Modeling ✦ Blender ✦ Map Design ✦ Texturing ✦
+            Rendering ✦ &nbsp;
+          </div>
+        </div>
+        <section id="my-project">
+          <h2>My Project</h2>
+          <div class="grid">
+            <div class="card project-widget" data-member-count="408">
+              <div class="ds">
+                <span class="ava" id="owner-project-avatar" aria-hidden="true">
+                  <img
+                    src="https://cdn.discordapp.com/icons/1479404626456608851/437bbd5a429f7da8ead67f6386372129.png?size=128"
+                    alt=""
+                  />
+                </span>
+                <div>
+                  <h3 id="owner-project-name">
+                    Uma Tower Defense Simulator [InDev🔨]
+                  </h3>
+                  <p id="owner-project-members">408 members, 127 online</p>
+                </div>
+              </div>
+              <div class="project-role">
+                <h4>My contribution as owner</h4>
+                <p class="project-role-space">Building, 3D models, UI/UX.</p>
+              </div>
+              <div class="row">
+                <a
+                  class="btn solid"
+                  href="https://discord.gg/utds"
+                  target="_blank"
+                  rel="noopener"
+                  >Join server</a
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="active-projects">
+          <h2>Active Projects</h2>
+          <div class="grid">
+            <div class="card project-widget" data-member-count="3383">
+              <div class="ds">
+                <span class="ava" id="project-1-avatar" aria-hidden="true">
+                  <img
+                    src="https://cdn.discordapp.com/icons/1351882461684039744/28a32551f764e2e99f2d17ea6f19030d.png?size=128"
+                    alt=""
+                  />
+                </span>
+                <div>
+                  <h3 id="project-1-name">Rost</h3>
+                  <p id="project-1-members">3,383 members, 216 online</p>
+                </div>
+              </div>
+              <div class="project-role">
+                <h4>My contribution</h4>
+                <p class="project-role-space">
+                  Building, 3D models, and UI/UX.
+                </p>
+              </div>
+              <div class="row">
+                <a
+                  class="btn solid"
+                  href="https://discord.gg/wmTNNDZP93"
+                  target="_blank"
+                  rel="noopener"
+                  >Join server</a
+                >
+              </div>
+            </div>
+            <div class="card project-widget" data-member-count="930">
+              <div class="ds">
+                <span class="ava" id="project-5-avatar" aria-hidden="true">
+                  <img
+                    src="https://cdn.discordapp.com/icons/1485523494375526410/7f18a8967bf83caeeb94c46541b0a671.png?size=128"
+                    alt=""
+                  />
+                </span>
+                <div>
+                  <h3 id="project-5-name">Uma Maze Underground</h3>
+                  <p id="project-5-members">930 members, 232 online</p>
+                </div>
+              </div>
+              <div class="project-role">
+                <h4>My contribution</h4>
+                <p class="project-role-space">UI/UX.</p>
+              </div>
+              <div class="row">
+                <a
+                  class="btn solid"
+                  href="https://discord.gg/mJmWTgb9Hk"
+                  target="_blank"
+                  rel="noopener"
+                  >Join server</a
+                >
+              </div>
+            </div>
+            <div class="card project-widget" data-member-count="767">
+              <div class="ds">
+                <span class="ava" id="project-4-avatar" aria-hidden="true">
+                  <img
+                    src="https://cdn.discordapp.com/icons/1419974021960962160/09ffcfdef6fa0f0ed3d2bab1ae9198d6.png?size=128"
+                    alt=""
+                  />
+                </span>
+                <div>
+                  <h3 id="project-4-name">Umapyoi Legends</h3>
+                  <p id="project-4-members">767 members, 213 online</p>
+                </div>
+              </div>
+              <div class="project-role">
+                <h4>My contribution</h4>
+                <p class="project-role-space">Building.</p>
+              </div>
+              <div class="row">
+                <a
+                  class="btn solid"
+                  href="https://discord.gg/Nw58bjDtNH"
+                  target="_blank"
+                  rel="noopener"
+                  >Join server</a
+                >
+              </div>
+            </div>
+            <div class="card project-widget" data-member-count="353">
+              <div class="ds">
+                <span class="ava" id="project-2-avatar" aria-hidden="true">
+                  <img
+                    src="https://cdn.discordapp.com/icons/1477519741743792321/a2bad476ffd82dbb9018eb04fed9261e.png?size=128"
+                    alt=""
+                  />
+                </span>
+                <div>
+                  <h3 id="project-2-name">doto club</h3>
+                  <p id="project-2-members">353 members, 96 online</p>
+                </div>
+              </div>
+              <div class="project-role">
+                <h4>My contribution</h4>
+                <p class="project-role-space">VFX and building.</p>
+              </div>
+              <div class="row">
+                <a
+                  class="btn solid"
+                  href="https://discord.gg/xvG3bey4KH"
+                  target="_blank"
+                  rel="noopener"
+                  >Join server</a
+                >
+              </div>
+            </div>
+            <div class="card project-widget" data-member-count="13">
+              <div class="ds">
+                <span class="ava" id="project-3-avatar" aria-hidden="true">
+                  <img
+                    src="https://cdn.discordapp.com/icons/1544776830077243424/91f3771bf268d2ce488c60f554276af7.png?size=128"
+                    alt=""
+                  />
+                </span>
+                <div>
+                  <h3 id="project-3-name">Fish An Uma [IN DEV]</h3>
+                  <p id="project-3-members">13 members, 8 online</p>
+                </div>
+              </div>
+              <div class="project-role">
+                <h4>My contribution</h4>
+                <p class="project-role-space">
+                  VFX, building, 3D models, and UI/UX.
+                </p>
+              </div>
+              <div class="row">
+                <a
+                  class="btn solid"
+                  href="https://discord.gg/3nHpncUs3R"
+                  target="_blank"
+                  rel="noopener"
+                  >Join server</a
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="skills">
+          <h2>Skills</h2>
+          <div class="grid">
+            <div class="card">
+              <h3>Roblox Studio</h3>
+              <p>Importing models and putting them to work in the game.</p>
+            </div>
+            <div class="card">
+              <h3>Modeling</h3>
+              <p>Hard-surface and organic models in Blender.</p>
+            </div>
+            <div class="card">
+              <h3>Texturing</h3>
+              <p>UV unwrapping, materials and textures.</p>
+            </div>
+            <div class="card">
+              <h3>Rendering</h3>
+              <p>Lighting, cameras and final renders.</p>
+            </div>
+          </div>
+        </section>
+        <section id="work">
+          <h2>Work</h2>
+          <div
+            class="row work-filters"
+            role="group"
+            aria-label="Work categories"
+          >
+            <button
+              class="chip solid work-filter"
+              type="button"
+              data-work-filter="models"
+              aria-controls="work-models"
+              aria-pressed="true"
+            >
+              3D Models
+            </button>
+            <button
+              class="chip work-filter"
+              type="button"
+              data-work-filter="maps"
+              aria-controls="work-maps"
+              aria-pressed="false"
+            >
+              Builds/Maps
+            </button>
+            <button
+              class="chip work-filter"
+              type="button"
+              data-work-filter="uiux"
+              aria-controls="work-uiux"
+              aria-pressed="false"
+            >
+              UI/UX
+            </button>
+            <button
+              class="chip work-filter"
+              type="button"
+              data-work-filter="vfx"
+              aria-controls="work-vfx"
+              aria-pressed="false"
+            >
+              VFX
+            </button>
+          </div>
+          <div
+            class="work-category"
+            id="work-models"
+            data-work-category="models"
+          >
+            <h3>Models</h3>
+            <div class="shots">
+              <button
+                class="shot"
+                type="button"
+                aria-label="View: Low-lit fighter jet model render"
+              >
+                <img
+                  src="img/fighter-jet.png"
+                  alt="Low-lit fighter jet model render"
+                  width="1365"
+                  height="768"
+                  loading="lazy"
+                />
+              </button>
+              <button
+                class="shot"
+                type="button"
+                aria-label="View: Fighter aircraft model from a rear angle"
+              >
+                <img
+                  src="img/fighter-jet-alt.png"
+                  alt="Fighter aircraft model from a rear angle"
+                  width="1365"
+                  height="768"
+                  loading="lazy"
+                />
+              </button>
+              <button
+                class="shot"
+                type="button"
+                aria-label="View: Hunting rifle model with a wooden stock"
+              >
+                <img
+                  src="img/hunter.jpg"
+                  alt="Hunting rifle model with a wooden stock"
+                  width="1920"
+                  height="1080"
+                  loading="lazy"
+                />
+              </button>
+              <button
+                class="shot"
+                type="button"
+                aria-label="View: Rifle scope model"
+              >
+                <img
+                  src="img/scope.jpg"
+                  alt="Rifle scope model"
+                  width="1920"
+                  height="1080"
+                  loading="lazy"
+                />
+              </button>
+              <button
+                class="shot"
+                type="button"
+                aria-label="View: Pistol model, exploded view"
+              >
+                <img
+                  src="img/pistol.jpg"
+                  alt="Pistol model, exploded view"
+                  width="1920"
+                  height="1080"
+                  loading="lazy"
+                />
+              </button>
+              <button
+                class="shot"
+                type="button"
+                aria-label="View: Modern rifle model"
+              >
+                <img
+                  src="img/rifle.jpg"
+                  alt="Modern rifle model"
+                  width="1920"
+                  height="1080"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </div>
+          <div
+            class="work-category"
+            id="work-maps"
+            data-work-category="maps"
+            hidden=""
+          >
+            <h3>Builds/Maps</h3>
+            <div class="shots">
+              <button
+                class="shot"
+                type="button"
+                aria-label="View: Dark mine cavern with machinery and work lights"
+              >
+                <img
+                  src="img/builds-map-1.png"
+                  alt="Dark mine cavern with machinery and work lights"
+                  width="1369"
+                  height="768"
+                  loading="lazy"
+                />
+              </button>
+              <button
+                class="shot"
+                type="button"
+                aria-label="View: Wooden structure and campfire inside a cave"
+              >
+                <img
+                  src="img/builds-map-2.png"
+                  alt="Wooden structure and campfire inside a cave"
+                  width="1058"
+                  height="768"
+                  loading="lazy"
+                />
+              </button>
+              <button
+                class="shot"
+                type="button"
+                aria-label="View: Mine tunnel with railway tracks and work lights"
+              >
+                <img
+                  src="img/builds-map-3.png"
+                  alt="Mine tunnel with railway tracks and work lights"
+                  width="1335"
+                  height="768"
+                  loading="lazy"
+                />
+              </button>
+              <button
+                class="shot"
+                type="button"
+                aria-label="View: Underground tunnel with mining equipment"
+              >
+                <img
+                  src="img/builds-map-4.png"
+                  alt="Underground tunnel with mining equipment"
+                  width="1412"
+                  height="768"
+                  loading="lazy"
+                />
+              </button>
+              <button
+                class="shot"
+                type="button"
+                aria-label="View: Cafe reception with a character behind the counter"
+              >
+                <img
+                  src="img/builds-map-5.png"
+                  alt="Cafe reception with a character behind the counter"
+                  width="1150"
+                  height="768"
+                  loading="lazy"
+                />
+              </button>
+              <button
+                class="shot"
+                type="button"
+                aria-label="View: Cafe interior with tables and a wall map"
+              >
+                <img
+                  src="img/builds-map-6.png"
+                  alt="Cafe interior with tables and a wall map"
+                  width="1080"
+                  height="768"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </div>
+          <div
+            class="work-category"
+            id="work-uiux"
+            data-work-category="uiux"
+            hidden=""
+          >
+            <h3>UI/UX</h3>
+            <div class="shots">
+              <button
+                class="shot"
+                type="button"
+                aria-label="View: Game UI concept with rarity labels and income stats"
+              >
+                <img
+                  src="img/uiux-random-uma.png"
+                  alt="Game UI concept with rarity labels and income stats"
+                  width="3580"
+                  height="1258"
+                  loading="lazy"
+                />
+              </button>
+              <button
+                class="shot"
+                type="button"
+                aria-label="View: Game menu, health bar, and shop interface"
+              >
+                <img
+                  src="img/uiux-menu-shop-gui.png"
+                  alt="Game menu, health bar, and shop interface"
+                  width="1095"
+                  height="768"
+                  loading="lazy"
+                />
+              </button>
+            </div>
+          </div>
+          <div
+            class="work-category"
+            id="work-vfx"
+            data-work-category="vfx"
+            hidden=""
+          >
+            <h3>VFX</h3>
+            <img
+              class="work-gif"
+              src="videos/vfx-0907.gif"
+              alt="VFX showcase with glowing blue and gold particle effects in a game scene"
+              width="692"
+              height="388"
+              loading="lazy"
+            />
+          </div>
+        </section>
+        <section id="services">
+          <h2>Services</h2>
+          <div class="grid">
+            <div class="card">
+              <h3>3D Models</h3>
+              <p>
+                Props and game assets made in Blender and prepared for Roblox
+                Studio.
+              </p>
+              <div class="row">
+                <a class="chip" href="#contact">Discuss a 3D model</a>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Builds/Maps</h3>
+              <p>
+                Game environments and maps designed around your project's style
+                and built for Roblox Studio.
+              </p>
+              <div class="row">
+                <a class="chip" href="#contact">Discuss a map</a>
+              </div>
+            </div>
+            <div class="card">
+              <h3>UI/UX</h3>
+              <p>
+                Clear, player-friendly interfaces with layouts and visuals
+                tailored to your Roblox game.
+              </p>
+              <div class="row">
+                <a class="chip" href="#contact">Discuss UI/UX</a>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="contact">
+          <h2>Contact</h2>
+          <div class="grid">
+            <div class="card">
+              <div class="ds">
+                <span
+                  class="ava"
+                  id="portfolio-server-avatar"
+                  aria-hidden="true"
+                >
+                  <img
+                    src="https://cdn.discordapp.com/icons/1501869680162373753/def596ecf5618afc1ccedb82d62368fc.png?size=128"
+                    alt=""
+                  />
+                </span>
+                <div>
+                  <h3 id="portfolio-server-name">
+                    Flaw &amp; Coolduck Portfolio
+                  </h3>
+                  <p id="portfolio-server-members">17 members, 7 online</p>
+                </div>
+              </div>
+              <p>My portfolio and contacts are on Discord</p>
+              <div class="row">
+                <a
+                  class="btn solid"
+                  href="https://discord.gg/PhCCZ4Aqkk"
+                  target="_blank"
+                  rel="noopener"
+                  >Join server</a
+                >
+              </div>
+            </div>
+            <!-- On your own hosting you can replace the block above with the official widget:
+<iframe src="https://discord.com/widget?id=SERVER_ID&theme=dark" width="100%" height="400" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+-->
+          </div>
+        </section>
+      </main>
+      <footer>© 2026 Flaw</footer>
+      <dialog id="view" aria-label="Project preview">
+        <div id="big"></div>
+        <div class="row">
+          <button class="btn" type="button" id="close">Close</button>
+        </div>
+      </dialog>
+    </div>
+    <script>
+      const root = document.documentElement,
+        $ = (s) => document.querySelector(s),
+        $$ = (s) => document.querySelectorAll(s);
+      const c = $("#bg"),
+        x = c.getContext("2d"),
+        still = matchMedia("(prefers-reduced-motion: reduce)");
+      const hackerColumnGap = 34,
+        hackerCharacterGap = 18,
+        hackerEasterEggs = ["Opsec", "TungTungTungSahur"];
+      let w,
+        h,
+        mx = -999,
+        my = -999,
+        hackerColumns = [];
+      function createHackerColumns() {
+        const count = Math.ceil(w / hackerColumnGap);
+        const maxCharacters = Math.max(12, Math.ceil(h / hackerCharacterGap));
+        const eggColumns = [Math.floor(count * 0.28), Math.floor(count * 0.72)];
+        hackerColumns = Array.from({ length: count }, (_, i) => {
+          const easterEgg =
+            i === eggColumns[0]
+              ? hackerEasterEggs[0]
+              : i === eggColumns[1]
+                ? hackerEasterEggs[1]
+                : "";
+          const length = easterEgg
+            ? easterEgg.length
+            : 12 + Math.floor(Math.random() * (maxCharacters - 11));
+          const characters = easterEgg
+            ? Array.from(easterEgg)
+            : Array.from({ length }, () =>
+                Math.random() < 0.14 ? "" : Math.random() < 0.5 ? "0" : "1",
+              );
+          const streamHeight = characters.length * hackerCharacterGap;
+          const cycleHeight = h + streamHeight + Math.max(140, h * 0.3);
+          return {
+            x: ((i + 0.5) * w) / count,
+            characters,
+            streamHeight,
+            cycleHeight,
+            startY: Math.random() * cycleHeight,
+            speed: 70 + Math.random() * 50,
+            opacity: easterEgg ? 0.8 : 0.65 + Math.random() * 0.22,
+          };
+        });
+      }
+      function size() {
+        const d = devicePixelRatio || 1;
+        w = innerWidth;
+        h = innerHeight;
+        c.width = w * d;
+        c.height = h * d;
+        x.setTransform(d, 0, 0, d, 0, 0);
+        createHackerColumns();
+      }
+      function draw(t) {
+        x.clearRect(0, 0, w, h);
+        x.strokeStyle = getComputedStyle(c).color;
+        if (root.dataset.theme === "hacker") {
+          x.font = "13px ui-monospace, SFMono-Regular, Consolas, monospace";
+          x.textAlign = "center";
+          x.textBaseline = "middle";
+          hackerColumns.forEach((column) => {
+            const offset =
+              (column.startY - (t * column.speed) / 1000) % column.cycleHeight;
+            const topY =
+              ((offset + column.cycleHeight) % column.cycleHeight) -
+              column.streamHeight;
+            column.characters.forEach((character, i) => {
+              const y = topY + i * hackerCharacterGap;
+              if (!character || y < -hackerCharacterGap || y > h) return;
+              const head = i === 0;
+              x.fillStyle = head ? "#caff70" : "#39ff14";
+              x.globalAlpha =
+                column.opacity * (1 - (i / column.characters.length) * 0.68);
+              x.shadowColor = "#39ff14";
+              x.shadowBlur = head ? 12 : 0;
+              x.fillText(character, column.x, y);
+            });
+          });
+          x.globalAlpha = 1;
+          x.shadowBlur = 0;
+          if (!still.matches) requestAnimationFrame(draw);
+          return;
+        }
+        for (let i = 0, y = -40; y < h + 40; i++, y += 26) {
+          x.lineWidth = i % 4 ? 1 : 3;
+          if (root.dataset.theme === "xmas")
+            x.strokeStyle = i % 2 ? "#ff4d5e" : "#fff";
+          x.beginPath();
+          for (let p = 0; p <= w + 16; p += 16) {
+            let v =
+              y +
+              Math.sin(p / 180 + t / 1900 + i * 0.3) * 26 +
+              Math.sin(p / 75 - t / 2800 + i * 0.2) * 9;
+            const dx = p - mx,
+              dy = v - my;
+            v += dy * Math.exp(-(dx * dx + dy * dy) / 9000) * 1.4;
+            p ? x.lineTo(p, v) : x.moveTo(p, v);
+          }
+          x.stroke();
+        }
+        if (!still.matches) requestAnimationFrame(draw);
+      }
+      try {
+        const t = localStorage.getItem("theme");
+        if (
+          t === "light" ||
+          t === "dark" ||
+          t === "xmas" ||
+          t === "coffee" ||
+          t === "hacker"
+        ) {
+          root.dataset.theme = t;
+        } else if (t) {
+          localStorage.removeItem("theme");
+        }
+      } catch (e) {}
+      size();
+      draw(0);
+      addEventListener("resize", () => {
+        size();
+        if (still.matches) draw(0);
+      });
+      addEventListener("pointermove", (e) => {
+        if (!still.matches) {
+          mx = e.clientX;
+          my = e.clientY;
+        }
+      });
+      addEventListener("pointerup", (e) => {
+        if (e.pointerType === "touch") mx = -999;
+      });
+      const themePicker = $(".theme-picker");
+      const themeOptions = $$(".theme-option");
+      function currentTheme() {
+        const theme = root.dataset.theme;
+        if (
+          theme === "light" ||
+          theme === "dark" ||
+          theme === "xmas" ||
+          theme === "coffee" ||
+          theme === "hacker"
+        )
+          return theme;
+        return getComputedStyle(root).getPropertyValue("--bg").trim() === "#000"
+          ? "dark"
+          : "light";
+      }
+      function syncThemeOptions() {
+        const selected = currentTheme();
+        themeOptions.forEach((option) => {
+          option.setAttribute(
+            "aria-pressed",
+            String(option.dataset.themeChoice === selected),
+          );
+        });
+      }
+      syncThemeOptions();
+      themePicker.addEventListener("click", (e) => {
+        const option = e.target.closest(".theme-option");
+        if (!option) return;
+        setTheme(option.dataset.themeChoice, $("#theme"));
+        themePicker.open = false;
+        $("#theme").focus();
+      });
+      document.addEventListener("click", (e) => {
+        if (!themePicker.contains(e.target)) themePicker.open = false;
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && themePicker.open) {
+          themePicker.open = false;
+          $("#theme").focus();
+        }
+      });
+      function setTheme(t, btn) {
+        const apply = () => {
+          root.dataset.theme = t;
+          try {
+            localStorage.setItem("theme", t);
+          } catch (e) {}
+          if (still.matches) draw(0);
+          syncThemeOptions();
+        };
+        if (!document.startViewTransition || still.matches) return apply();
+        const r = btn.getBoundingClientRect(),
+          cx = r.left + r.width / 2,
+          cy = r.top + r.height / 2;
+        const end = Math.hypot(
+          Math.max(cx, innerWidth - cx),
+          Math.max(cy, innerHeight - cy),
+        );
+        document
+          .startViewTransition(apply)
+          .ready.then(() =>
+            root.animate(
+              {
+                clipPath: [
+                  `circle(0 at ${cx}px ${cy}px)`,
+                  `circle(${end}px at ${cx}px ${cy}px)`,
+                ],
+              },
+              {
+                duration: 800,
+                easing: "ease-in-out",
+                pseudoElement: "::view-transition-new(root)",
+              },
+            ),
+          )
+          .catch(() => {});
+      }
+      const tk = $("#tick");
+      tk.textContent = tk.textContent.repeat(8);
+      $$(".card").forEach((el) => {
+        el.onpointermove = (e) => {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty("--mx", e.clientX - r.left + "px");
+          el.style.setProperty("--my", e.clientY - r.top + "px");
+        };
+        el.onpointerleave = () => {
+          el.style.removeProperty("--mx");
+          el.style.removeProperty("--my");
+        };
+      });
+      root.addEventListener("pointerleave", () => (mx = -999));
+      const dlg = $("#view");
+      $$(".shot").forEach(
+        (b) =>
+          (b.onclick = () => {
+            $("#big").innerHTML = b.innerHTML;
+            dlg.showModal();
+          }),
+      );
+      $("#close").onclick = () => dlg.close();
+      dlg.onclick = (e) => {
+        if (e.target === dlg) dlg.close();
+      };
+
+      function sortProjectCards() {
+        const grid = $("#active-projects .grid");
+        const cards = Array.from(grid.querySelectorAll(".project-widget"));
+        cards.sort(
+          (a, b) =>
+            Number(b.dataset.memberCount) - Number(a.dataset.memberCount),
+        );
+        cards.forEach((card) => grid.append(card));
+      }
+
+      async function syncDiscordServer(code, selectors) {
+        const name = $(selectors.name);
+        const stats = $(selectors.stats);
+        const avatar = $(selectors.avatar);
+        try {
+          const response = await fetch(
+            `https://discord.com/api/v10/invites/${code}?with_counts=true`,
+            { cache: "no-store" },
+          );
+          if (!response.ok)
+            throw new Error(`Discord invite lookup failed: ${response.status}`);
+          const invite = await response.json();
+          if (!invite.guild || !invite.guild.id || !invite.guild.name)
+            throw new Error(
+              "Discord invite response did not include server details.",
+            );
+
+          name.textContent = invite.guild.name;
+          if (typeof invite.approximate_member_count === "number") {
+            const count =
+              invite.approximate_member_count.toLocaleString("en-US") +
+              " members";
+            const online =
+              typeof invite.approximate_presence_count === "number"
+                ? `, ${invite.approximate_presence_count.toLocaleString("en-US")} online`
+                : "";
+            stats.textContent = count + online;
+          } else {
+            stats.textContent = "Member count unavailable";
+          }
+          const projectCard = stats.closest(".project-widget");
+          if (
+            projectCard &&
+            typeof invite.approximate_member_count === "number"
+          ) {
+            projectCard.dataset.memberCount = String(
+              invite.approximate_member_count,
+            );
+            sortProjectCards();
+          }
+
+          if (invite.guild.icon) {
+            const extension = invite.guild.icon.startsWith("a_")
+              ? "gif"
+              : "png";
+            const imageUrl = `https://cdn.discordapp.com/icons/${invite.guild.id}/${invite.guild.icon}.${extension}?size=128`;
+            let image = avatar.querySelector("img");
+            if (!image) {
+              image = document.createElement("img");
+              image.alt = "";
+              avatar.replaceChildren(image);
+            }
+            image.onerror = () => {
+              console.error("Could not load the Discord server icon.");
+              avatar.textContent = invite.guild.name.slice(0, 2).toUpperCase();
+            };
+            image.src = imageUrl;
+          } else {
+            avatar.textContent = invite.guild.name.slice(0, 2).toUpperCase();
+          }
+        } catch (error) {
+          console.error("Could not load Discord server details:", error);
+          stats.textContent = "Server stats unavailable";
+        }
+      }
+      const projectServer = () =>
+        syncDiscordServer("wmTNNDZP93", {
+          name: "#project-1-name",
+          stats: "#project-1-members",
+          avatar: "#project-1-avatar",
+        });
+      const project2Server = () =>
+        syncDiscordServer("xvG3bey4KH", {
+          name: "#project-2-name",
+          stats: "#project-2-members",
+          avatar: "#project-2-avatar",
+        });
+      const project3Server = () =>
+        syncDiscordServer("3nHpncUs3R", {
+          name: "#project-3-name",
+          stats: "#project-3-members",
+          avatar: "#project-3-avatar",
+        });
+      const project4Server = () =>
+        syncDiscordServer("Nw58bjDtNH", {
+          name: "#project-4-name",
+          stats: "#project-4-members",
+          avatar: "#project-4-avatar",
+        });
+      const project5Server = () =>
+        syncDiscordServer("mJmWTgb9Hk", {
+          name: "#project-5-name",
+          stats: "#project-5-members",
+          avatar: "#project-5-avatar",
+        });
+      const ownerProjectServer = () =>
+        syncDiscordServer("utds", {
+          name: "#owner-project-name",
+          stats: "#owner-project-members",
+          avatar: "#owner-project-avatar",
+        });
+      const portfolioServer = () =>
+        syncDiscordServer("PhCCZ4Aqkk", {
+          name: "#portfolio-server-name",
+          stats: "#portfolio-server-members",
+          avatar: "#portfolio-server-avatar",
+        });
+      $$(".work-filter").forEach((button) => {
+        button.onclick = () => {
+          const selected = button.dataset.workFilter;
+          $$(".work-filter").forEach((filter) => {
+            const active = filter === button;
+            filter.classList.toggle("solid", active);
+            filter.setAttribute("aria-pressed", String(active));
+          });
+          $$(".work-category").forEach((category) => {
+            category.hidden = category.dataset.workCategory !== selected;
+          });
+        };
+      });
+      sortProjectCards();
+      projectServer();
+      project2Server();
+      project3Server();
+      project4Server();
+      project5Server();
+      ownerProjectServer();
+      portfolioServer();
+      setInterval(projectServer, 5 * 60 * 1000);
+      setInterval(project2Server, 5 * 60 * 1000);
+      setInterval(project3Server, 5 * 60 * 1000);
+      setInterval(project4Server, 5 * 60 * 1000);
+      setInterval(project5Server, 5 * 60 * 1000);
+      setInterval(ownerProjectServer, 5 * 60 * 1000);
+      setInterval(portfolioServer, 5 * 60 * 1000);
+      const io = new IntersectionObserver((list) =>
+        list.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            io.unobserve(e.target);
+          }
+        }),
+      );
+      $$("section:not(.hero)").forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>
