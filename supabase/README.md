@@ -36,7 +36,7 @@ In Supabase Authentication settings, keep the Email provider enabled for passwor
 
 The word filter is enforced by database triggers for both nickname creation and comment posting, so direct API requests cannot bypass it. The initial list covers common English profanity in nicknames and comments, and Russian profanity in comments. Punctuation or spaces inserted between letters are normalized for matching. To add terms, insert normalized lowercase terms into `public.blocked_terms` in the SQL Editor with scope `nickname` or `comment`.
 
-Comments support one-level replies. Replies show under their parent, use the browser's local time, and are preserved as top-level comments if the parent is deleted. Owner and Guest badges reflect each comment author's role. On an existing deployment, run `supabase db push` to apply pending migrations before using the updated site.
+Comments support threaded replies at any depth. Replies show under their parent, use the browser's local time, and are preserved as top-level comments if the parent is deleted. Owner and Guest badges reflect each comment author's role. On an existing deployment, run `supabase db push` to apply pending migrations before using the updated site.
 
 ## Make your account the comment moderator
 

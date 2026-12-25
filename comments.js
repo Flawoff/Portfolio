@@ -115,108 +115,107 @@ async function loadComments() {
     const parent = comment.reply_to
       ? commentsById.get(comment.reply_to)
       : null;
-    if (parent && !parent.reply_to) parent.replies.push(current);
+    if (parent) parent.replies.push(current);
     else roots.push(current);
   });
 
   commentsList.replaceChildren();
-  roots.forEach((comment) => {
-    const renderComment = (entry, isReply = false) => {
-      const item = document.createElement("article");
-      item.className = `card comment-item${isReply ? " comment-reply" : ""}`;
+  const renderComment = (entry, depth = 0) => {
+    const item = document.createElement("article");
+    item.className = `card comment-item${depth ? " comment-reply" : ""}`;
 
-      const head = document.createElement("header");
-      const identity = document.createElement("div");
-      identity.className = "comment-identity";
-      const name = document.createElement("strong");
-      name.textContent = entry.profiles.username;
-      const role = document.createElement("span");
-      const authorIsOwner = adminIds.has(entry.author_id);
-      role.className = [
-        "comment-role",
-        authorIsOwner ? "comment-role-owner" : "comment-role-guest",
-      ].join(" ");
-      role.textContent = authorIsOwner ? "Owner" : "Guest";
-      identity.append(name, role);
-      const created = new Date(entry.created_at);
-      const date = document.createElement("time");
-      date.dateTime = entry.created_at;
-      date.textContent = Number.isNaN(created.getTime())
-        ? ""
-        : `${created.toLocaleDateString(undefined, {
-            year: "numeric",
-            month: "short",
-            day: "numeric",
-          })} · ${created.toLocaleTimeString(undefined, {
-            hour: "2-digit",
-            minute: "2-digit",
-            hourCycle: "h23",
-          })}`;
+    const head = document.createElement("header");
+    const identity = document.createElement("div");
+    identity.className = "comment-identity";
+    const name = document.createElement("strong");
+    name.textContent = entry.profiles.username;
+    const role = document.createElement("span");
+    const authorIsOwner = adminIds.has(entry.author_id);
+    role.className = [
+      "comment-role",
+      authorIsOwner ? "comment-role-owner" : "comment-role-guest",
+    ].join(" ");
+    role.textContent = authorIsOwner ? "Owner" : "Guest";
+    identity.append(name, role);
+    const created = new Date(entry.created_at);
+    const date = document.createElement("time");
+    date.dateTime = entry.created_at;
+    date.textContent = Number.isNaN(created.getTime())
+      ? ""
+      : `${created.toLocaleDateString(undefined, {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+        })} · ${created.toLocaleTimeString(undefined, {
+          hour: "2-digit",
+          minute: "2-digit",
+          hourCycle: "h23",
+        })}`;
 
-      head.append(identity, date);
-      if ((currentUser && !entry.reply_to) || isOwner) {
-        const actions = document.createElement("div");
-        actions.className = "comment-actions";
-        if (currentUser && !entry.reply_to) {
-          const replyButton = document.createElement("button");
-          replyButton.className = "chip";
-          replyButton.type = "button";
-          replyButton.textContent = "Reply";
-          replyButton.addEventListener("click", () => {
-            replyToId = entry.id;
-            replyContext.textContent = `Replying to ${entry.profiles.username}`;
-            replyContext.hidden = false;
-            cancelReplyButton.hidden = false;
-            postCommentButton.textContent = "Send reply";
-            commentText.focus();
-          });
-          actions.append(replyButton);
-        }
-        if (isOwner) {
-          const deleteButton = document.createElement("button");
-          deleteButton.className = "chip comment-delete";
-          deleteButton.type = "button";
-          deleteButton.textContent = "Delete";
-          deleteButton.setAttribute(
-            "aria-label",
-            `Delete comment by ${entry.profiles.username}`,
-          );
-          deleteButton.addEventListener("click", async () => {
-            deleteButton.disabled = true;
-            const { error } = await supabase
-              .from("comments")
-              .delete()
-              .eq("id", entry.id);
-            if (error) {
-              deleteButton.disabled = false;
-              setStatus(`Could not delete the comment: ${error.message}`);
-              return;
-            }
-            if (replyToId === entry.id) clearReply();
-            setStatus("Comment deleted.");
-            await loadComments();
-          });
-          actions.append(deleteButton);
-        }
-        head.append(actions);
+    head.append(identity, date);
+    if (currentUser || isOwner) {
+      const actions = document.createElement("div");
+      actions.className = "comment-actions";
+      if (currentUser) {
+        const replyButton = document.createElement("button");
+        replyButton.className = "chip";
+        replyButton.type = "button";
+        replyButton.textContent = "Reply";
+        replyButton.addEventListener("click", () => {
+          replyToId = entry.id;
+          replyContext.textContent = `Replying to ${entry.profiles.username}`;
+          replyContext.hidden = false;
+          cancelReplyButton.hidden = false;
+          postCommentButton.textContent = "Send reply";
+          commentText.focus();
+        });
+        actions.append(replyButton);
       }
+      if (isOwner) {
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "chip comment-delete";
+        deleteButton.type = "button";
+        deleteButton.textContent = "Delete";
+        deleteButton.setAttribute(
+          "aria-label",
+          `Delete comment by ${entry.profiles.username}`,
+        );
+        deleteButton.addEventListener("click", async () => {
+          deleteButton.disabled = true;
+          const { error } = await supabase
+            .from("comments")
+            .delete()
+            .eq("id", entry.id);
+          if (error) {
+            deleteButton.disabled = false;
+            setStatus(`Could not delete the comment: ${error.message}`);
+            return;
+          }
+          if (replyToId === entry.id) clearReply();
+          setStatus("Comment deleted.");
+          await loadComments();
+        });
+        actions.append(deleteButton);
+      }
+      head.append(actions);
+    }
 
-      const text = document.createElement("p");
-      text.textContent = entry.body;
-      item.append(head, text);
-      return item;
-    };
-
-    const item = renderComment(comment);
-    if (comment.replies.length) {
+    const text = document.createElement("p");
+    text.textContent = entry.body;
+    item.append(head, text);
+    if (entry.replies.length) {
       const replies = document.createElement("div");
       replies.className = "comment-replies";
-      comment.replies.forEach((reply) => {
-        replies.append(renderComment(reply, true));
+      entry.replies.forEach((reply) => {
+        replies.append(renderComment(reply, depth + 1));
       });
       item.append(replies);
     }
-    commentsList.append(item);
+    return item;
+  };
+
+  roots.forEach((comment) => {
+    commentsList.append(renderComment(comment));
   });
 }
 
