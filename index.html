@@ -196,20 +196,55 @@
         top: env(safe-area-inset-top, 0px);
         z-index: 9;
         display: flex;
-        flex-wrap: wrap;
         gap: 0.4rem 1.25rem;
         align-items: center;
         justify-content: space-between;
-        padding: 0.7rem 1rem;
-        background: var(--panel);
+        width: 100vw;
+        height: 3.75rem;
+        margin-left: calc(50% - 50vw);
+        padding: 0.55rem clamp(1rem, 4vw, 3.5rem);
+        background: var(--bg);
         backdrop-filter: blur(8px);
-        border: 1px solid var(--line);
-        border-radius: 1rem;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        border-radius: 0;
+      }
+      header > a {
+        font-size: 1.05rem;
+        font-weight: 500;
       }
       nav {
+        position: absolute;
+        left: 50%;
         display: flex;
-        flex-wrap: wrap;
-        gap: 0.9rem;
+        align-items: center;
+        gap: 1.1rem;
+        translate: -50% 0;
+      }
+      nav a {
+        position: relative;
+      }
+      nav a::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        bottom: -0.25rem;
+        left: 0;
+        height: 1px;
+        background: currentColor;
+        transform: scaleX(0);
+        transition: transform 0.2s;
+      }
+      nav a:hover::after {
+        transform: scaleX(1);
+      }
+      #theme {
+        min-width: 4.75rem;
+        min-height: 2.25rem;
+        padding: 0.45rem 0.8rem;
+        border-width: 1.5px;
+        border-radius: 999px;
+        text-align: center;
       }
       .btn,
       .chip {
@@ -404,6 +439,26 @@
         color: var(--mute);
       }
       @media (max-width: 48rem) {
+        header {
+          display: grid;
+          grid-template-columns: 1fr auto;
+          width: 100vw;
+          height: auto;
+          min-height: 3.75rem;
+          padding-inline: 1rem;
+        }
+        nav {
+          position: static;
+          grid-column: 1 / -1;
+          grid-row: 2;
+          justify-self: center;
+          gap: 0.75rem;
+          translate: none;
+        }
+        .tools {
+          grid-column: 2;
+          grid-row: 1;
+        }
         .hero {
           grid-template-columns: 1fr;
         }
@@ -640,31 +695,250 @@
       .project-widget .row {
         margin-top: 0.5rem;
       }
+      #comments [hidden] {
+        display: none !important;
+      }
+      .comments-layout {
+        display: grid;
+        grid-template-columns: minmax(16rem, 0.75fr) minmax(18rem, 1.25fr);
+        gap: 1rem;
+        align-items: start;
+      }
+      .comments-auth {
+        display: grid;
+        gap: 0.75rem;
+      }
+      .comments-auth > p {
+        color: var(--mute);
+      }
+      .comment-auth-form,
+      .comment-form {
+        display: grid;
+        gap: 0.75rem;
+      }
+      .comment-auth-form label,
+      .comment-form label {
+        display: grid;
+        gap: 0.35rem;
+        color: var(--mute);
+        font-size: 0.85rem;
+      }
+      .comment-auth-form input,
+      .comment-form textarea {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 0.65rem;
+        background: color-mix(in srgb, var(--panel) 80%, transparent);
+        color: var(--ink);
+        font: 500 0.95rem Onest, system-ui, sans-serif;
+      }
+      .comment-auth-form input {
+        height: 2.75rem;
+        padding: 0 0.85rem;
+      }
+      .comment-form textarea {
+        min-height: 7.25rem;
+        resize: vertical;
+        padding: 0.75rem 0.85rem;
+      }
+      .comment-reply-context {
+        padding: 0.55rem 0.7rem;
+        border-left: 2px solid var(--ink);
+        color: var(--mute);
+        font-size: 0.85rem;
+      }
+      .comment-auth-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .comment-auth-actions .btn {
+        justify-self: start;
+      }
+      .comment-status {
+        min-height: 1.4em;
+        color: var(--mute);
+        font-size: 0.85rem;
+      }
+      .comment-session {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .comment-session .btn {
+        padding: 0.35rem 0.75rem;
+        border-width: 1px;
+        font-size: 0.85rem;
+      }
+      .comment-owner-tools {
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--line);
+      }
+      .comment-owner-tools summary {
+        cursor: pointer;
+        font-size: 0.9rem;
+        font-weight: 800;
+      }
+      .comment-owner-tools form {
+        display: grid;
+        gap: 0.65rem;
+        margin-top: 0.75rem;
+      }
+      .comment-owner-tools label {
+        display: grid;
+        gap: 0.35rem;
+        color: var(--mute);
+        font-size: 0.85rem;
+      }
+      .comment-owner-tools input {
+        width: 100%;
+        height: 2.5rem;
+        padding: 0 0.75rem;
+        border: 1px solid var(--line);
+        border-radius: 0.65rem;
+        background: color-mix(in srgb, var(--panel) 80%, transparent);
+        color: var(--ink);
+        font: 500 0.95rem Onest, system-ui, sans-serif;
+      }
+      .comment-form .btn {
+        justify-self: start;
+      }
+      .comments-list {
+        display: grid;
+        gap: 0.75rem;
+      }
+      .comment-item {
+        padding: 1rem;
+      }
+      .comment-replies {
+        display: grid;
+        gap: 0.65rem;
+        margin: 0.85rem 0 0 1rem;
+        padding-left: 0.85rem;
+        border-left: 1px solid var(--line);
+      }
+      .comment-reply {
+        padding: 0.8rem;
+        background: color-mix(in srgb, var(--panel) 70%, transparent);
+      }
+      .comment-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+      .comment-actions .chip {
+        padding: 0.2rem 0.6rem;
+        border-width: 1px;
+        font-size: 0.8rem;
+      }
+      .comment-item header {
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        width: auto;
+        height: auto;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        backdrop-filter: none;
+      }
+      .comment-identity {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        min-width: 0;
+      }
+      .comment-item header strong {
+        font-size: 0.95rem;
+      }
+      .comment-role {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.1rem 0.45rem;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--mute);
+        font-size: 0.65rem;
+        font-weight: 700;
+        line-height: 1.3;
+        white-space: nowrap;
+      }
+      .comment-role-owner {
+        border-color: var(--ink);
+        color: var(--ink);
+      }
+      .comment-item time {
+        color: var(--mute);
+        font-size: 0.75rem;
+      }
+      .comment-item p {
+        margin-top: 0.65rem;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .comment-delete {
+        min-width: 2rem;
+        padding: 0.25rem 0.65rem;
+        border-color: #b33;
+        color: #b33;
+        font-size: 0.8rem;
+      }
+      .comments-empty {
+        display: grid;
+        min-height: 8.75rem;
+        place-items: center;
+        text-align: center;
+      }
+      @media (max-width: 48rem) {
+        .comments-layout {
+          grid-template-columns: 1fr;
+        }
+      }
       .contact-card {
         display: grid;
-        grid-template-columns: minmax(0, 1.1fr) minmax(16rem, 0.9fr);
+        grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
         gap: 1.25rem;
         align-items: stretch;
-        padding: 1rem;
       }
       .contact-info {
         align-self: center;
-        padding: 0.5rem;
+        min-height: 8.75rem;
+        padding: 1.25rem 1.25rem 1.15rem;
+      }
+      .contact-info .ds {
+        align-items: center;
       }
       .contact-info .ds {
         margin-bottom: 0.75rem;
       }
+      .contact-info .ava {
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 0.55rem;
+      }
+      .contact-info h3 {
+        margin-bottom: 0.25rem;
+        font-size: 1.05rem;
+      }
       .contact-info p {
+        color: var(--mute);
         margin-bottom: 0;
       }
       .contact-cta {
         position: relative;
         display: grid;
         grid-template-columns: auto 1fr;
-        gap: 0.25rem 1rem;
+        column-gap: 0.75rem;
+        row-gap: 0.1rem;
         align-content: center;
         align-items: center;
-        padding: 1.25rem;
+        min-height: 8.75rem;
+        padding: 1.1rem 1.25rem 1.25rem;
         overflow: hidden;
         border: 1px solid color-mix(in srgb, var(--ink) 24%, transparent);
         border-radius: 0.85rem;
@@ -676,16 +950,16 @@
         display: grid;
         grid-row: span 3;
         place-items: center;
-        width: 3.75rem;
-        height: 3.75rem;
+        width: 3.25rem;
+        height: 3.25rem;
         border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent);
-        border-radius: 1.1rem;
+        border-radius: 1rem;
         background: color-mix(in srgb, var(--ink) 10%, transparent);
         color: var(--ink);
       }
       .contact-cta-icon svg {
-        width: 2rem;
-        height: 2rem;
+        width: 1.75rem;
+        height: 1.75rem;
         fill: none;
         stroke: currentColor;
         stroke-linecap: round;
@@ -793,7 +1067,7 @@
     <canvas id="bg" aria-hidden="true" width="1024" height="768"></canvas>
     <div class="w">
       <header>
-        <a href="#top"><b>flaw.dev</b></a>
+        <a href="#top">Flaw</a>
         <nav>
           <a href="#skills">Skills</a><a href="#work">Work</a
           ><a href="#services">Services</a><a href="#contact">Contact</a>
@@ -1460,6 +1734,120 @@
             />
           </div>
         </section>
+        <section id="comments">
+          <h2>Comments</h2>
+          <div class="comments-layout">
+            <div class="card comments-auth">
+              <h3>Join the conversation</h3>
+              <p>
+                Register with a unique nickname or sign in to comment. Accounts
+                are pseudonymous; please keep feedback respectful. Profanity
+                is blocked in nicknames and comments.
+              </p>
+              <form class="comment-auth-form" id="comment-auth-form">
+                <label>
+                  Nickname
+                  <input
+                    id="comment-username"
+                    name="username"
+                    minlength="3"
+                    maxlength="24"
+                    pattern="[A-Za-z0-9_]+"
+                    placeholder="3–24 letters, numbers, or _"
+                    autocomplete="username"
+                    required
+                  />
+                </label>
+                <label>
+                  Password
+                  <input
+                    id="comment-password"
+                    name="password"
+                    type="password"
+                    minlength="10"
+                    maxlength="72"
+                    placeholder="At least 10 characters"
+                    autocomplete="current-password"
+                    required
+                  />
+                </label>
+                <div class="comment-auth-actions">
+                  <button class="btn solid" type="submit" name="action" value="register">
+                    Register
+                  </button>
+                  <button class="btn" type="submit" name="action" value="login">
+                    Sign in
+                  </button>
+                </div>
+              </form>
+              <div class="comment-session" id="comment-session" hidden>
+                <span>Signed in as <strong id="comment-session-name"></strong></span>
+                <button class="btn" id="comment-signout" type="button">Sign out</button>
+              </div>
+              <details class="comment-owner-tools" id="comment-owner-tools" hidden>
+                <summary>Owner tools</summary>
+                <form id="comment-reset-form">
+                  <label>
+                    Account nickname
+                    <input
+                      id="reset-username"
+                      minlength="3"
+                      maxlength="24"
+                      pattern="[A-Za-z0-9_]+"
+                      autocomplete="off"
+                      required
+                    />
+                  </label>
+                  <label>
+                    New password
+                    <input
+                      id="reset-password"
+                      type="password"
+                      minlength="10"
+                      maxlength="72"
+                      autocomplete="new-password"
+                      required
+                    />
+                  </label>
+                  <button class="btn" type="submit">Reset password</button>
+                </form>
+              </details>
+              <p
+                class="comment-status"
+                id="comment-status"
+                role="status"
+                aria-live="polite"
+              ></p>
+              <form class="comment-form" id="comment-form" hidden>
+                <p class="comment-reply-context" id="comment-reply-context" hidden></p>
+                <button
+                  class="chip"
+                  id="comment-cancel-reply"
+                  type="button"
+                  hidden
+                >
+                  Cancel reply
+                </button>
+                <label for="comment-text">Comment</label>
+                <textarea
+                  id="comment-text"
+                  name="comment"
+                  maxlength="500"
+                  placeholder="Share your opinion..."
+                  required
+                ></textarea>
+                <button
+                  class="btn solid"
+                  id="post-comment-button"
+                  type="submit"
+                >
+                  Post comment
+                </button>
+              </form>
+            </div>
+            <div class="comments-list" id="comments-list" aria-live="polite"></div>
+          </div>
+        </section>
         <section id="services">
           <h2>Services</h2>
           <div class="grid">
@@ -1497,29 +1885,28 @@
         </section>
         <section id="contact">
           <h2>Contact</h2>
-          <div class="grid">
-            <div class="card contact-card">
-              <div class="contact-info">
-                <div class="ds">
-                  <span
-                    class="ava"
-                    id="portfolio-server-avatar"
-                    aria-hidden="true"
-                  >
-                    <img
-                      src="https://cdn.discordapp.com/icons/1501869680162373753/def596ecf5618afc1ccedb82d62368fc.png?size=128"
-                      alt=""
-                    />
-                  </span>
-                  <div>
-                    <h3 id="portfolio-server-name">
-                      Flaw &amp; Coolduck Portfolio
-                    </h3>
-                    <p id="portfolio-server-members">17 members, 7 online</p>
-                  </div>
+          <div class="grid contact-card">
+            <div class="card contact-info">
+              <div class="ds">
+                <span
+                  class="ava"
+                  id="portfolio-server-avatar"
+                  aria-hidden="true"
+                >
+                  <img
+                    src="https://cdn.discordapp.com/icons/1501869680162373753/def596ecf5618afc1ccedb82d62368fc.png?size=128"
+                    alt=""
+                  />
+                </span>
+                <div>
+                  <h3 id="portfolio-server-name">
+                    Flaw &amp; Coolduck Portfolio
+                  </h3>
+                  <p id="portfolio-server-members">17 members, 7 online</p>
                 </div>
-                <p>Find my portfolio, project updates, and contact info in the server.</p>
               </div>
+              <p>Find my portfolio, project updates, and contact info in the server.</p>
+            </div>
               <div class="contact-cta">
                 <span class="contact-cta-icon" aria-hidden="true">
                   <svg viewBox="0 0 32 32">
@@ -2240,5 +2627,6 @@
       );
       $$("section:not(.hero)").forEach((el) => preload.observe(el));
     </script>
+    <script type="module" src="comments.js"></script>
   </body>
 </html>
