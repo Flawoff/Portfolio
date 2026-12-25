@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>Flaw — Roblox Studio Portfolio</title>
+    <title>Flaw's Portfolio'</title>
     <meta
       name="claude:search"
       content="A Roblox Studio portfolio for Flaw, in English. It shows Discord projects with member counts, skills, a filterable gallery of 3D models, maps, UI/UX and VFX work, services and a Discord contact block. It has light, dark, Christmas, coffee and hacker themes over an animated background."
@@ -268,10 +268,22 @@
       .theme-picker {
         position: relative;
       }
+      .language-picker {
+        position: relative;
+      }
       .theme-picker > summary {
         list-style: none;
       }
+      .language-picker > summary {
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        list-style: none;
+      }
       .theme-picker > summary::-webkit-details-marker {
+        display: none;
+      }
+      .language-picker > summary::-webkit-details-marker {
         display: none;
       }
       .theme-options {
@@ -310,6 +322,15 @@
       .theme-option:hover,
       .theme-option[aria-pressed="true"] {
         border-color: var(--line);
+      }
+      .language-options {
+        max-height: min(60vh, 26rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+      .language-option[aria-pressed="true"] {
+        border-color: var(--line);
+        font-weight: 800;
       }
       .solid {
         background: var(--ink);
@@ -704,6 +725,188 @@
         gap: 1rem;
         align-items: start;
       }
+      .comment-discussion {
+        display: grid;
+        min-width: 0;
+        gap: 0.75rem;
+      }
+      .comment-topic-picker {
+        display: grid;
+        min-width: 0;
+        gap: 0.75rem;
+      }
+      .comment-topic-header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: end;
+        gap: 0.65rem;
+      }
+      .comment-topic-header h3 {
+        margin: 0;
+        font-size: 1.15rem;
+      }
+      .comment-topic-header p {
+        margin: 0.25rem 0 0;
+        color: var(--mute);
+        font-size: 0.82rem;
+      }
+      .comment-topic-header .btn {
+        flex: none;
+      }
+      .comment-topic-general,
+      .comment-topic-card {
+        display: grid;
+        width: 100%;
+        min-width: 0;
+        gap: 0.3rem;
+        padding: 0.9rem 1rem;
+        border: 1px solid var(--line);
+        border-radius: 0.85rem;
+        background: color-mix(in srgb, var(--panel) 82%, var(--bg));
+        color: var(--ink);
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition:
+          border-color 0.2s ease,
+          background 0.2s ease,
+          transform 0.2s ease;
+      }
+      .comment-topic-general-shell,
+      .comment-topic-card-shell {
+        display: grid;
+        min-width: 0;
+        gap: 0.35rem;
+        align-content: start;
+      }
+      .comment-topic-general {
+        padding: 1rem 1.1rem;
+      }
+      .comment-topic-general strong {
+        font-size: 1.35rem;
+        line-height: 1.15;
+      }
+      .comment-topic-kicker {
+        color: var(--mute);
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .comment-topic-general > span:last-child,
+      .comment-topic-card-description {
+        color: var(--mute);
+        font-size: 0.8rem;
+      }
+      .comment-topic-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+        max-height: min(36vh, 20rem);
+        gap: 0.6rem;
+        align-content: start;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 0.1rem 0.25rem 0.1rem 0;
+        scrollbar-gutter: stable;
+      }
+      .comment-topic-card {
+        min-height: 5.25rem;
+        align-content: center;
+      }
+      .comment-topic-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.35rem;
+      }
+      .comment-topic-action {
+        padding: 0.2rem 0.55rem;
+        font-size: 0.75rem;
+      }
+      .comment-topic-action-delete {
+        border-color: #b33;
+        color: #b33;
+      }
+      .comment-topic-card-title {
+        overflow-wrap: anywhere;
+        font-size: 1.1rem;
+        line-height: 1.2;
+      }
+      .comment-topic-empty {
+        grid-column: 1 / -1;
+        margin: 0;
+        padding: 0.85rem;
+        border: 1px dashed var(--line);
+        border-radius: 0.75rem;
+        color: var(--mute);
+        font-size: 0.85rem;
+      }
+      .comment-topic-general:hover:not(:disabled),
+      .comment-topic-card:hover {
+        transform: translateY(-1px);
+        border-color: var(--ink);
+      }
+      .comment-topic-general.is-selected,
+      .comment-topic-card.is-selected {
+        border-color: var(--ink);
+        background: color-mix(in srgb, var(--ink) 9%, var(--panel));
+        box-shadow: inset 0 0 0 1px var(--ink);
+      }
+      .comment-topic-general.is-closed,
+      .comment-topic-card.is-closed {
+        border-style: dashed;
+      }
+      .comment-topic-general:focus-visible,
+      .comment-topic-card:focus-visible {
+        outline: 2px solid var(--ink);
+        outline-offset: 2px;
+      }
+      .comment-topic-general:disabled {
+        cursor: not-allowed;
+        opacity: 0.6;
+      }
+      .comment-category-form label {
+        display: grid;
+        grid-column: 1 / -1;
+        gap: 0.35rem;
+        color: var(--mute);
+        font-size: 0.82rem;
+      }
+      .comment-category-form input {
+        width: 100%;
+        min-width: 0;
+        height: 2.5rem;
+        padding: 0 0.7rem;
+        border: 1px solid var(--line);
+        border-radius: 0.65rem;
+        background: color-mix(in srgb, var(--panel) 80%, transparent);
+        color: var(--ink);
+        font: 500 0.9rem Onest, system-ui, sans-serif;
+      }
+      .comment-category-form {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.5rem;
+        align-items: end;
+        padding: 0.75rem;
+        border: 1px solid var(--line);
+        border-radius: 0.75rem;
+      }
+      .comment-category-form label {
+        grid-column: 1 / -1;
+      }
+      .comment-category-status {
+        grid-column: 1 / -1;
+        margin: 0;
+        color: var(--mute);
+        font-size: 0.8rem;
+      }
+      .comment-category-hint {
+        margin: 0;
+        color: var(--mute);
+        font-size: 0.85rem;
+      }
       .comments-auth {
         display: grid;
         gap: 0.75rem;
@@ -780,6 +983,9 @@
         font-size: 0.9rem;
         font-weight: 800;
       }
+      .comment-owner-tools > .btn {
+        margin-top: 0.75rem;
+      }
       .comment-owner-tools form {
         display: grid;
         gap: 0.65rem;
@@ -791,7 +997,8 @@
         color: var(--mute);
         font-size: 0.85rem;
       }
-      .comment-owner-tools input {
+      .comment-owner-tools input,
+      .comment-owner-tools select {
         width: 100%;
         height: 2.5rem;
         padding: 0 0.75rem;
@@ -806,7 +1013,43 @@
       }
       .comments-list {
         display: grid;
+        max-height: min(60vh, 34rem);
         gap: 0.75rem;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding-inline-end: 0.25rem;
+        scrollbar-gutter: stable;
+      }
+      @keyframes comment-arrive {
+        from {
+          opacity: 0;
+          transform: translateY(0.65rem) scale(0.99);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      @keyframes owner-tools-open {
+        from {
+          opacity: 0;
+          transform: translateY(-0.4rem);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .comment-item.comment-arrive {
+          animation: comment-arrive 450ms ease-out both;
+        }
+        .comment-owner-tools[open] > form {
+          animation: owner-tools-open 260ms ease-out both;
+        }
+        .comment-owner-tools[open] > form:nth-of-type(2) {
+          animation-delay: 60ms;
+        }
       }
       .comment-item {
         padding: 1rem;
@@ -849,6 +1092,7 @@
       }
       .comment-identity {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         gap: 0.45rem;
         min-width: 0;
@@ -869,8 +1113,33 @@
         white-space: nowrap;
       }
       .comment-role-owner {
-        border-color: var(--ink);
-        color: var(--ink);
+        border-color: var(
+          --tag-color,
+          color-mix(in srgb, var(--ink) 28%, var(--line))
+        );
+        background: var(
+          --tag-color,
+          color-mix(in srgb, var(--ink) 12%, var(--panel))
+        );
+        color: var(--tag-text-color, var(--ink));
+      }
+      .comment-role-custom {
+        border-color: var(--tag-color, #4aa3df);
+        background: var(--tag-color, #4aa3df);
+        color: var(--tag-text-color, #fff);
+      }
+      .comment-role-edit {
+        padding: 0.1rem 0.45rem;
+        background: var(--tag-color, transparent);
+        cursor: pointer;
+        font: inherit;
+      }
+      .comment-role-edit:hover {
+        background: color-mix(
+          in srgb,
+          var(--tag-color, #4aa3df) 18%,
+          transparent
+        );
       }
       .comment-item time {
         color: var(--mute);
@@ -894,9 +1163,206 @@
         place-items: center;
         text-align: center;
       }
+      .comment-tag-dialog {
+        width: min(27rem, calc(100vw - 2rem));
+        max-width: none;
+        padding: 0;
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+        background: var(--panel);
+        color: var(--ink);
+        box-shadow: 0 1.5rem 4rem #0008;
+      }
+      .comment-tag-dialog::backdrop {
+        background: #0009;
+        backdrop-filter: blur(3px);
+      }
+      .comment-tag-dialog-content {
+        display: grid;
+        gap: 0.8rem;
+        padding: 1.2rem;
+      }
+      .comment-owner-badge-editor {
+        display: grid;
+        gap: 0.7rem;
+      }
+      .comment-tag-dialog h3,
+      .comment-tag-dialog p {
+        margin: 0;
+      }
+      .comment-tag-dialog p {
+        color: var(--mute);
+        font-size: 0.82rem;
+      }
+      .comment-tag-dialog label {
+        display: grid;
+        gap: 0.35rem;
+        color: var(--mute);
+        font-size: 0.82rem;
+      }
+      .comment-tag-dialog input {
+        width: 100%;
+        min-height: 2.65rem;
+        padding: 0 0.75rem;
+        border: 1px solid var(--line);
+        border-radius: 0.65rem;
+        background: color-mix(in srgb, var(--panel) 80%, var(--bg));
+        color: var(--ink);
+        font: 500 0.9rem Onest, system-ui, sans-serif;
+      }
+      .comment-tag-dialog input[type="color"] {
+        width: 2.5rem;
+        min-height: 2.2rem;
+        padding: 0.15rem;
+        cursor: pointer;
+      }
+      .comment-tag-options {
+        display: grid;
+        max-height: 12rem;
+        gap: 0.35rem;
+        overflow-y: auto;
+        padding: 0.35rem;
+        border: 1px solid var(--line);
+        border-radius: 0.65rem;
+      }
+      .comment-tag-section-label {
+        font-size: 0.82rem;
+      }
+      .comment-tag-option {
+        display: grid;
+        gap: 0.5rem;
+        padding: 0.25rem 0.35rem;
+        border-radius: 0.45rem;
+      }
+      .comment-tag-option:hover {
+        background: color-mix(in srgb, var(--ink) 5%, transparent);
+      }
+      .comment-tag-option-main {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+      .comment-tag-name-editor {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.35rem;
+        padding-left: 1.55rem;
+      }
+      .comment-tag-name-editor input {
+        min-width: 0;
+        min-height: 2.2rem;
+        padding: 0 0.4rem;
+        font-size: 0.78rem;
+      }
+      .comment-tag-rename {
+        padding: 0.3rem 0.55rem;
+        border: 1px solid var(--line);
+        border-radius: 0.55rem;
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+        font: 500 0.75rem Onest, system-ui, sans-serif;
+      }
+      .comment-tag-rename:hover {
+        background: color-mix(in srgb, var(--ink) 8%, transparent);
+      }
+      .comment-tag-option label {
+        display: flex;
+        flex: 1 1 auto;
+        align-items: center;
+        gap: 0.55rem;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .comment-tag-option input[type="checkbox"] {
+        width: 1rem;
+        min-height: 1rem;
+        margin: 0;
+        accent-color: #2489d4;
+      }
+      .comment-tag-row-delete {
+        padding: 0.2rem 0.4rem;
+        border: 0;
+        border-radius: 0.4rem;
+        background: transparent;
+        color: #b33;
+        cursor: pointer;
+        font: 500 0.75rem Onest, system-ui, sans-serif;
+      }
+      .comment-tag-row-delete:hover {
+        background: color-mix(in srgb, #b33 12%, transparent);
+      }
+      .comment-tag-color-editor {
+        display: grid;
+        grid-template-columns: 2.5rem minmax(0, 1fr) repeat(3, minmax(2.2rem, 0.55fr));
+        gap: 0.35rem;
+        align-items: center;
+        padding-left: 1.55rem;
+      }
+      .comment-tag-color-editor::before {
+        grid-column: 1 / -1;
+        color: var(--mute);
+        content: "Palette · HEX · RGB (0–255)";
+        font-size: 0.7rem;
+      }
+      .comment-tag-color-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.4rem;
+        align-items: end;
+      }
+      .comment-tag-color-save {
+        min-height: 2.2rem;
+        padding: 0.25rem 0.5rem;
+        border: 1px solid var(--line);
+        border-radius: 0.55rem;
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+        font: 500 0.7rem Onest, system-ui, sans-serif;
+      }
+      .comment-tag-color-save:hover {
+        background: color-mix(in srgb, var(--ink) 8%, transparent);
+      }
+      .comment-tag-color-editor input[type="text"],
+      .comment-tag-color-editor input[type="number"] {
+        min-width: 0;
+        min-height: 2.2rem;
+        padding: 0 0.3rem;
+        text-align: center;
+        font-size: 0.7rem;
+      }
+      .comment-tag-color-create {
+        flex: 1 1 100%;
+      }
+      .comment-tag-empty {
+        padding: 0.55rem;
+      }
+      .comment-tag-create-row,
+      .comment-tag-dialog-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: 0.55rem;
+      }
+      .comment-tag-create-row label {
+        flex: 1 1 10rem;
+      }
+      .comment-tag-dialog-actions {
+        justify-content: flex-end;
+        margin-top: 0.25rem;
+      }
+      .comment-tag-status {
+        min-height: 1.2em;
+        color: var(--mute);
+      }
       @media (max-width: 48rem) {
         .comments-layout {
           grid-template-columns: 1fr;
+        }
+        .comments-list {
+          max-height: min(50vh, 28rem);
         }
       }
       .contact-card {
@@ -1219,6 +1685,22 @@
                 </svg>
               </button>
             </div>
+          </details>
+          <details class="language-picker">
+            <summary
+              class="chip"
+              id="language-toggle"
+              aria-label="Choose language"
+              title="Choose language"
+            >
+              <span>Language</span>
+              <strong id="language-current">EN</strong>
+            </summary>
+            <div
+              class="theme-options language-options"
+              id="language-options"
+              aria-label="Available languages"
+            ></div>
           </details>
         </div>
       </header>
@@ -1735,14 +2217,16 @@
           </div>
         </section>
         <section id="comments">
-          <h2>Comments</h2>
+          <h2>Forum</h2>
           <div class="comments-layout">
             <div class="card comments-auth">
               <h3>Join the conversation</h3>
               <p>
                 Register with a unique nickname or sign in to comment. Accounts
                 are pseudonymous; please keep feedback respectful. Profanity
-                is blocked in nicknames and comments.
+                is blocked in nicknames and comments. If you forget your
+                password, please open a support ticket on the main portfolio's
+                Discord server.
               </p>
               <form class="comment-auth-form" id="comment-auth-form">
                 <label>
@@ -1786,6 +2270,13 @@
               </div>
               <details class="comment-owner-tools" id="comment-owner-tools" hidden>
                 <summary>Owner tools</summary>
+                <button
+                  class="btn"
+                  id="comment-owner-badge-manage"
+                  type="button"
+                >
+                  Edit Owner badge
+                </button>
                 <form id="comment-reset-form">
                   <label>
                     Account nickname
@@ -1811,6 +2302,38 @@
                   </label>
                   <button class="btn" type="submit">Reset password</button>
                 </form>
+                <form id="comment-tag-user-form">
+                  <label>
+                    Search registered accounts
+                    <input
+                      id="comment-tag-user-search"
+                      type="search"
+                      autocomplete="off"
+                      placeholder="Type a nickname to filter"
+                    />
+                  </label>
+                  <label>
+                    Registered users
+                    <select id="comment-tag-user-select" required>
+                      <option value="">Open Owner tools to load accounts</option>
+                    </select>
+                  </label>
+                  <div class="comment-auth-actions">
+                    <button class="btn solid" type="submit">Manage user tags</button>
+                    <button
+                      class="btn"
+                      id="comment-tag-users-refresh"
+                      type="button"
+                    >
+                      Refresh list
+                    </button>
+                  </div>
+                  <p
+                    id="comment-tag-user-status"
+                    role="status"
+                    aria-live="polite"
+                  ></p>
+                </form>
               </details>
               <p
                 class="comment-status"
@@ -1828,12 +2351,12 @@
                 >
                   Cancel reply
                 </button>
-                <label for="comment-text">Comment</label>
+                <label for="comment-text">Message</label>
                 <textarea
                   id="comment-text"
                   name="comment"
                   maxlength="500"
-                  placeholder="Share your opinion..."
+                  placeholder="Write in this topic..."
                   required
                 ></textarea>
                 <button
@@ -1845,8 +2368,169 @@
                 </button>
               </form>
             </div>
-            <div class="comments-list" id="comments-list" aria-live="polite"></div>
+            <div class="comment-discussion">
+              <div class="comment-topic-picker">
+                <div class="comment-topic-header">
+                  <div>
+                    <h3>Discussion topics</h3>
+                    <p>Pick a topic to open its shared chat.</p>
+                  </div>
+                  <button
+                    class="btn"
+                    id="comment-category-toggle"
+                    type="button"
+                    disabled
+                  >
+                    Create topic
+                  </button>
+                </div>
+                <div class="comment-topic-general-shell">
+                  <button
+                    class="comment-topic-general"
+                    id="comment-general-topic"
+                    type="button"
+                    aria-pressed="false"
+                    disabled
+                  >
+                    <span class="comment-topic-kicker">GENERAL TOPIC</span>
+                    <strong>General</strong>
+                    <span id="comment-general-status">Always open - a place for any topic</span>
+                  </button>
+                  <div
+                    class="comment-topic-actions"
+                    id="comment-general-actions"
+                  ></div>
+                </div>
+                <div
+                  class="comment-topic-list"
+                  id="comment-topic-list"
+                  aria-label="Community topics"
+                ></div>
+              </div>
+              <p class="comment-category-hint">
+                Choose an existing topic or create one to unlock the chat. New topics are shared with everyone.
+              </p>
+              <form class="comment-category-form" id="comment-category-form" hidden>
+                <label for="comment-category-name">
+                  Topic name
+                  <input
+                    id="comment-category-name"
+                    maxlength="32"
+                    placeholder="For example, #indie-games or UI design"
+                    required
+                  />
+                </label>
+                <button class="btn solid" id="comment-category-create" type="submit">
+                  Create topic
+                </button>
+                <p
+                  class="comment-category-status"
+                  id="comment-category-status"
+                  role="status"
+                  aria-live="polite"
+                ></p>
+              </form>
+              <div
+                class="comments-list"
+                id="comments-list"
+                role="region"
+                aria-label="Messages in the selected topic"
+                tabindex="0"
+                aria-live="polite"
+              ></div>
+            </div>
           </div>
+          <dialog
+            class="comment-tag-dialog"
+            id="comment-tag-dialog"
+            aria-labelledby="comment-tag-dialog-title"
+          >
+            <div class="comment-tag-dialog-content">
+              <h3 id="comment-tag-dialog-title">Manage user tag</h3>
+              <p id="comment-tag-dialog-description">
+                Changes apply to this user across all of their comments.
+              </p>
+              <div
+                class="comment-owner-badge-editor"
+                id="comment-owner-badge-editor"
+                hidden
+              >
+                <label for="comment-owner-badge-name">
+                  Owner badge name
+                  <input
+                    id="comment-owner-badge-name"
+                    maxlength="24"
+                    placeholder="Owner"
+                  />
+                </label>
+                <div
+                  class="comment-tag-color-editor"
+                  id="comment-owner-badge-color"
+                  role="group"
+                  aria-label="Owner badge color"
+                ></div>
+                <button
+                  class="btn solid"
+                  id="comment-owner-badge-save"
+                  type="button"
+                >
+                  Save Owner badge
+                </button>
+                <button
+                  class="btn"
+                  id="comment-owner-manage-tags"
+                  type="button"
+                >
+                  Manage my custom tags
+                </button>
+              </div>
+              <strong
+                class="comment-tag-section-label"
+                id="comment-tag-section-label"
+              >
+                Assigned tags (up to 3)
+              </strong>
+              <div
+                class="comment-tag-options"
+                id="comment-tag-options"
+                role="group"
+                aria-labelledby="comment-tag-section-label"
+              ></div>
+              <div class="comment-tag-create-row" id="comment-tag-create-row">
+                <label for="comment-new-tag">
+                  Create a tag
+                  <input
+                    id="comment-new-tag"
+                    maxlength="24"
+                    placeholder="For example, QA Tester"
+                  />
+                </label>
+                <button class="btn" id="comment-tag-create" type="button">
+                  Create &amp; assign
+                </button>
+                <div
+                  class="comment-tag-color-editor comment-tag-color-create"
+                  id="comment-new-tag-color"
+                  role="group"
+                  aria-label="Color for new tag"
+                ></div>
+              </div>
+              <p
+                class="comment-tag-status"
+                id="comment-tag-status"
+                role="status"
+                aria-live="polite"
+              ></p>
+              <div class="comment-tag-dialog-actions">
+                <button class="btn" id="comment-tag-cancel" type="button">
+                  Cancel
+                </button>
+                <button class="btn solid" id="comment-tag-save" type="button">
+                  Save tags
+                </button>
+              </div>
+            </div>
+          </dialog>
         </section>
         <section id="services">
           <h2>Services</h2>
@@ -2627,6 +3311,7 @@
       );
       $$("section:not(.hero)").forEach((el) => preload.observe(el));
     </script>
+    <script src="i18n.js"></script>
     <script type="module" src="comments.js"></script>
   </body>
 </html>
