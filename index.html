@@ -2996,6 +2996,63 @@
         }
       });
       addEventListener("pointerup", (e) => {
+        if (e.pointerType === "touch") mx = -999;
+      });
+      const themePicker = $(".theme-picker");
+      const themeOptions = $$(".theme-option");
+      function currentTheme() {
+        const theme = root.dataset.theme;
+        if (
+          theme === "light" ||
+          theme === "dark" ||
+          theme === "xmas" ||
+          theme === "coffee" ||
+          theme === "hacker"
+        )
+          return theme;
+        return getComputedStyle(root).getPropertyValue("--bg").trim() === "#000"
+          ? "dark"
+          : "light";
+      }
+      function syncThemeOptions() {
+        const selected = currentTheme();
+        themeOptions.forEach((option) => {
+          option.setAttribute(
+            "aria-pressed",
+            String(option.dataset.themeChoice === selected),
+          );
+        });
+      }
+      syncThemeOptions();
+      themePicker.addEventListener("click", (e) => {
+        const option = e.target.closest(".theme-option");
+        if (!option) return;
+        setTheme(option.dataset.themeChoice);
+        themePicker.open = false;
+        $("#theme").focus();
+      });
+      document.addEventListener("click", (e) => {
+        if (!themePicker.contains(e.target)) themePicker.open = false;
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && themePicker.open) {
+          themePicker.open = false;
+          $("#theme").focus();
+        }
+      });
+      function setTheme(t) {
+        const apply = () => {
+          root.dataset.theme = t;
+          try {
+            localStorage.setItem("theme", t);
+          } catch (e) {}
+          if (still.matches) draw(0);
+          syncThemeOptions();
+        };
+        if (!document.startViewTransition || still.matches) return apply();
+        document.startViewTransition(apply);
+      }
+      addEventListener("pointerup", (e) => {
         if (still.matches || e.button !== 0) return;
         const host = $("#view").open ? $("#view") : document.body;
         for (let i = 0; i < 8; i++) {
