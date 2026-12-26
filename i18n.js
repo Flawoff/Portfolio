@@ -299,7 +299,9 @@ function templateMatch(source, template) {
 
 function localizedText(source, language) {
   if (language === "en") return source;
-  const exact = translations.get(source)?.get(language);
+  // HTML wraps long text over several lines; the dictionary keys do not.
+  const key = source.replace(/\s+/g, " ");
+  const exact = translations.get(key)?.get(language);
   if (exact) return exact;
 
   const memberStats = /^([\d,]+) members(?:, ([\d,]+) online)?$/.exec(source);
