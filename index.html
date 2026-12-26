@@ -1457,27 +1457,13 @@
         text-align: center;
         color: var(--mute);
       }
-      .ripple {
+      .shard {
         position: fixed;
         z-index: 13;
-        width: 46px;
-        height: 46px;
-        margin: -23px 0 0 -23px;
-        border: 2px solid var(--ink);
-        border-radius: 50%;
-        box-shadow: 0 0 12px var(--ink);
+        border: 1.5px solid var(--ink);
+        box-shadow: 0 0 8px var(--ink);
         pointer-events: none;
-        animation: ripple 0.55s ease-out forwards;
-      }
-      @keyframes ripple {
-        from {
-          transform: scale(0.2);
-          opacity: 1;
-        }
-        to {
-          transform: scale(1.5);
-          opacity: 0;
-        }
+        translate: -50% -50%;
       }
       @keyframes run {
         to {
@@ -1899,6 +1885,28 @@
                 <a
                   class="btn solid"
                   href="https://discord.gg/3nHpncUs3R"
+                  target="_blank"
+                  rel="noopener"
+                  >Join server</a
+                >
+              </div>
+            </div>
+            <div class="card project-widget" data-member-count="56">
+              <div class="ds">
+                <span class="ava" id="project-6-avatar" aria-hidden="true">SP</span>
+                <div>
+                  <h3 id="project-6-name">SpiderLily</h3>
+                  <p id="project-6-members">56 members</p>
+                </div>
+              </div>
+              <div class="project-role">
+                <h4>My contribution</h4>
+                <p class="project-role-space">3D models and building.</p>
+              </div>
+              <div class="row">
+                <a
+                  class="btn solid"
+                  href="https://discord.gg/Eq4wN7yEpN"
                   target="_blank"
                   rel="noopener"
                   >Join server</a
@@ -2988,70 +2996,27 @@
         }
       });
       addEventListener("pointerup", (e) => {
-        if (e.pointerType === "touch") mx = -999;
-      });
-      const themePicker = $(".theme-picker");
-      const themeOptions = $$(".theme-option");
-      function currentTheme() {
-        const theme = root.dataset.theme;
-        if (
-          theme === "light" ||
-          theme === "dark" ||
-          theme === "xmas" ||
-          theme === "coffee" ||
-          theme === "hacker"
-        )
-          return theme;
-        return getComputedStyle(root).getPropertyValue("--bg").trim() === "#000"
-          ? "dark"
-          : "light";
-      }
-      function syncThemeOptions() {
-        const selected = currentTheme();
-        themeOptions.forEach((option) => {
-          option.setAttribute(
-            "aria-pressed",
-            String(option.dataset.themeChoice === selected),
-          );
-        });
-      }
-      syncThemeOptions();
-      themePicker.addEventListener("click", (e) => {
-        const option = e.target.closest(".theme-option");
-        if (!option) return;
-        setTheme(option.dataset.themeChoice);
-        themePicker.open = false;
-        $("#theme").focus();
-      });
-      document.addEventListener("click", (e) => {
-        if (!themePicker.contains(e.target)) themePicker.open = false;
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && themePicker.open) {
-          themePicker.open = false;
-          $("#theme").focus();
-        }
-      });
-      function setTheme(t) {
-        const apply = () => {
-          root.dataset.theme = t;
-          try {
-            localStorage.setItem("theme", t);
-          } catch (e) {}
-          if (still.matches) draw(0);
-          syncThemeOptions();
-        };
-        if (!document.startViewTransition || still.matches) return apply();
-        document.startViewTransition(apply);
-      }
-      addEventListener("pointerup", (e) => {
         if (still.matches || e.button !== 0) return;
-        const ring = document.createElement("span");
-        ring.className = "ripple";
-        ring.style.left = e.clientX + "px";
-        ring.style.top = e.clientY + "px";
-        ring.onanimationend = () => ring.remove();
-        ($("#view").open ? $("#view") : document.body).append(ring);
+        const host = $("#view").open ? $("#view") : document.body;
+        for (let i = 0; i < 8; i++) {
+          const shard = document.createElement("span");
+          const size = 6 + Math.random() * 10;
+          const angle = (Math.PI * 2 * i) / 8 + Math.random() * 0.5;
+          const distance = 35 + Math.random() * 40;
+          shard.className = "shard";
+          shard.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;width:${size}px;height:${size}px`;
+          host.append(shard);
+          shard.animate(
+            [
+              { transform: "translate(0, 0) rotate(0deg)", opacity: 1 },
+              {
+                transform: `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px) rotate(180deg) scale(0.2)`,
+                opacity: 0,
+              },
+            ],
+            { duration: 650, easing: "cubic-bezier(0.2, 0.7, 0.3, 1)" },
+          ).onfinish = () => shard.remove();
+        }
       });
       const hero = $(".hero");
       hero.addEventListener("pointermove", (e) => {
@@ -3241,6 +3206,12 @@
           stats: "#project-5-members",
           avatar: "#project-5-avatar",
         });
+      const project6Server = () =>
+        syncDiscordServer("Eq4wN7yEpN", {
+          name: "#project-6-name",
+          stats: "#project-6-members",
+          avatar: "#project-6-avatar",
+        });
       const ownerProjectServer = () =>
         syncDiscordServer("utds", {
           name: "#owner-project-name",
@@ -3272,6 +3243,7 @@
       project3Server();
       project4Server();
       project5Server();
+      project6Server();
       ownerProjectServer();
       portfolioServer();
       setInterval(projectServer, 5 * 60 * 1000);
@@ -3279,6 +3251,7 @@
       setInterval(project3Server, 5 * 60 * 1000);
       setInterval(project4Server, 5 * 60 * 1000);
       setInterval(project5Server, 5 * 60 * 1000);
+      setInterval(project6Server, 5 * 60 * 1000);
       setInterval(ownerProjectServer, 5 * 60 * 1000);
       setInterval(portfolioServer, 5 * 60 * 1000);
       if (!still.matches) {
